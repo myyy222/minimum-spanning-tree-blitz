@@ -29,7 +29,10 @@ def solve(data):
     # newlines, with no leading zeros, so turning the separators into
     # commas makes it a JSON array, which the C json parser reads
     # faster than map(int, data.split()).
-    nums = json.loads(b"[" + data.rstrip().translate(_TABLE) + b"]")
+    try:
+        nums = json.loads(b"[" + data.rstrip().translate(_TABLE) + b"]")
+    except ValueError:
+        nums = list(map(int, data.split()))
     us = nums[2::3]
     vs = nums[3::3]
     ws = nums[4::3]
